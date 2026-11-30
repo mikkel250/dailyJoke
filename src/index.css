@@ -1,0 +1,29 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.5;
+  color: #111827;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, #fde68a55, transparent),
+    linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%, #eef2ff 100%);
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

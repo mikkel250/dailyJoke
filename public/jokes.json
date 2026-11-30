@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "setup": "Why do programmers prefer dark mode?",
+    "punchline": "Because light attracts bugs."
+  },
+  {
+    "id": 2,
+    "setup": "What's a programmer's favorite hangout place?",
+    "punchline": "Foo Bar."
+  },
+  {
+    "id": 3,
+    "setup": "Why did the developer go broke?",
+    "punchline": "Because they used up all their cache."
+  },
+  {
+    "id": 4,
+    "setup": "How many programmers does it take to change a light bulb?",
+    "punchline": "None. That's a hardware problem."
+  },
+  {
+    "id": 5,
+    "setup": "Why do Java developers wear glasses?",
+    "punchline": "Because they don't C#."
+  },
+  {
+    "id": 6,
+    "setup": "What's the object-oriented way to become wealthy?",
+    "punchline": "Inheritance."
+  },
+  {
+    "id": 7,
+    "setup": "Why was the JavaScript developer sad?",
+    "punchline": "Because they didn't Node how to Express themselves."
+  },
+  {
+    "id": 8,
+    "setup": "A SQL query walks into a bar, walks up to two tables, and asks…",
+    "punchline": "Can I join you?"
+  },
+  {
+    "id": 9,
+    "setup": "Why did the function break up with the variable?",
+    "punchline": "It said they needed more space — and returned undefined."
+  },
+  {
+    "id": 10,
+    "setup": "What do you call a programmer from Finland?",
+    "punchline": "Nerdic."
+  },
+  {
+    "id": 11,
+    "setup": "Why don't programmers like nature?",
+    "punchline": "It has too many bugs."
+  },
+  {
+    "id": 12,
+    "setup": "What's a pirate's favorite programming language?",
+    "punchline": "R."
+  },
+  {
+    "id": 13,
+    "setup": "Why did the React component feel lonely?",
+    "punchline": "It had no props and no friends to share state with."
+  },
+  {
+    "id": 14,
+    "setup": "How do you comfort a JavaScript bug?",
+    "punchline": "You console it."
+  },
+  {
+    "id": 15,
+    "setup": "Why was the CSS developer so calm?",
+    "punchline": "They had great margins and solid padding."
+  },
+  {
+    "id": 16,
+    "setup": "What did the git commit say to the branch?",
+    "punchline": "You complete me — let's merge."
+  },
+  {
+    "id": 17,
+    "setup": "Why did the array go to therapy?",
+    "punchline": "It had too many issues with its index."
+  },
+  {
+    "id": 18,
+    "setup": "What's the best thing about a Boolean?",
+    "punchline": "Even if you're wrong, you're only off by a bit."
+  },
+  {
+    "id": 19,
+    "setup": "Why do frontend developers eat lunch alone?",
+    "punchline": "Because they don't know how to join tables."
+  },
+  {
+    "id": 20,
+    "setup": "A user interface walks into a bar…",
+    "punchline": "The bartender says, 'We don't serve your type here — unless you bring a schema.'"
+  }
+]

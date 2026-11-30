@@ -1,0 +1,44 @@
+.app {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.app h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.status {
+  color: #6b7280;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.joke-setup {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.joke-punchline {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: #111827;
+}
