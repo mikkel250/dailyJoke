@@ -7,7 +7,7 @@ function App() {
   const [status, setStatus] = useState("loading");
   const [errMsg, setErrMsg] = useState("");
 
-  const fetchJoke = async (url, controller = new AbortController) => {
+  const fetchJoke = async (url, controller = new AbortController()) => {
     try {
       setStatus("loading");
       const response = await fetch(
