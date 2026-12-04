@@ -5,12 +5,17 @@
 }
 
 html {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
   line-height: 1.5;
-  color: #111827;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, #fde68a55, transparent),
-    linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%, #eef2ff 100%);
+  color: #0f172a;
+  background: #e8eef5;
   min-height: 100%;
 }
 
@@ -26,4 +31,8 @@ body {
 button {
   font: inherit;
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

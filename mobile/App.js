@@ -1,22 +1,33 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Pressable } from 'react-native';
-import { useEffect, useState } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Pressable,
+  ScrollView,
+} from 'react-native';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from 'react-native-safe-area-context';
+import * as Crypto from 'expo-crypto';
+import { useEffect, useRef, useState } from 'react';
 
 export default function App() {
   const [jokes, setJokes] = useState([]);
-  const [status, setStatus] = useState("loading");
-  const [errMsg, setErrMsg] = useState("");
+  const [status, setStatus] = useState('loading');
+  const [errMsg, setErrMsg] = useState('');
+  const scrollRef = useRef(null);
 
   const fetchJoke = async (url, controller = new AbortController()) => {
     try {
-      setStatus("loading");
+      setStatus('loading');
       const response = await fetch(url, {
         headers: {
-          "X-Api-key": process.env.EXPO_PUBLIC_API_NINJAS_KEY,
+          'X-Api-Key': process.env.EXPO_PUBLIC_API_NINJAS_KEY,
         },
         signal: controller.signal,
-      }
-      );
+      });
 
       if (!response.ok) {
         throw new Error(`Request failed: ${response.status}`);
@@ -24,50 +35,185 @@ export default function App() {
 
       const data = await response.json();
 
-      if (controller.signal.aborted) return; // don't update state on stale runs, exit early
+      if (controller.signal.aborted) return;
 
-      if (!Array.isArray(data) || data.length === 0 || typeof data[0]?.joke !== 'string' || data[0].joke.trim() === '') throw new Error("Invalid joke response from API!");
+      if (
+        !Array.isArray(data) ||
+        data.length === 0 ||
+        typeof data[0]?.joke !== 'string' ||
+        data[0].joke.trim() === ''
+      ) {
+        throw new Error('Invalid joke response from API!');
+      }
 
       const text = data[0].joke;
-      const id = crypto.randomUUID();
+      const id = Crypto.randomUUID();
       const thisJoke = { id, text };
-      setJokes(prevJokes => [...prevJokes, thisJoke]);
+      setJokes((prevJokes) => [...prevJokes, thisJoke]);
       setStatus('success');
     } catch (err) {
-      if (err.name === "AbortError" || controller.signal.aborted) return; // ignore intentional aborts
+      if (err.name === 'AbortError' || controller.signal.aborted) return;
       setErrMsg(err.message);
-      setStatus("error");
+      setStatus('error');
     }
-  }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchJoke("https://api.api-ninjas.com/v1/jokeoftheday", controller);
+    fetchJoke('https://api.api-ninjas.com/v1/jokeoftheday', controller);
     return () => {
       controller.abort();
-    }
+    };
   }, []);
 
+  const statusText =
+    status === 'loading'
+      ? 'Loading…'
+      : status === 'error'
+        ? errMsg
+        : null;
+
+  useEffect(() => {
+    scrollRef.current?.scrollToEnd({ animated: true });
+  }, [jokes.length, statusText]);
+
   return (
-    <View style={ styles.container }>
-      { jokes.map((joke, index) => <Text key={ joke.id } style={ index % 2 === 0 ? styles.even : styles.odd }>{ joke.text }</Text>) }
-      <Pressable
-        disabled={ status === 'loading' }
-        onPress={ () => fetchJoke('https://api.api-ninjas.com/v1/jokes') }>
-        <Text>Fetch another joke</Text>
-      </Pressable>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safe}>
+        <StatusBar style="dark" />
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.eyebrow}>Daily Joke</Text>
+            <Text style={styles.title}>Today's jokes</Text>
+          </View>
+
+          <ScrollView
+            ref={scrollRef}
+            style={styles.list}
+            contentContainerStyle={styles.listContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {jokes.map((joke, index) => (
+              <View
+                key={joke.id}
+                style={[
+                  styles.jokeRow,
+                  index % 2 === 0 ? styles.jokeEven : styles.jokeOdd,
+                ]}
+              >
+                <Text style={styles.jokeText}>{joke.text}</Text>
+              </View>
+            ))}
+
+            {statusText ? (
+              <Text
+                style={[
+                  styles.status,
+                  status === 'error' && styles.statusError,
+                ]}
+              >
+                {statusText}
+              </Text>
+            ) : null}
+          </ScrollView>
+
+          <Pressable
+            disabled={status === 'loading'}
+            onPress={() =>
+              fetchJoke('https://api.api-ninjas.com/v1/jokes')
+            }
+            style={({ pressed }) => [
+              styles.button,
+              status === 'loading' && styles.buttonDisabled,
+              pressed && status !== 'loading' && styles.buttonPressed,
+            ]}
+          >
+            <Text style={styles.buttonLabel}>
+              {status === 'loading' ? 'Fetching…' : 'Fetch another joke'}
+            </Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: '#e8eef5',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 16,
   },
-  even: { backgroundColor: '#f3f4f6' },
-  odd: { backgroundColor: '#ffffff' },
+  header: {
+    marginBottom: 20,
+  },
+  eyebrow: {
+    marginBottom: 6,
+    fontSize: 13,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    color: '#5b6b7c',
+    fontWeight: '600',
+  },
+  title: {
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '700',
+    color: '#0f172a',
+  },
+  list: {
+    flex: 1,
+  },
+  listContent: {
+    paddingBottom: 16,
+    gap: 10,
+  },
+  jokeRow: {
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  jokeEven: {
+    backgroundColor: '#ffffff',
+  },
+  jokeOdd: {
+    backgroundColor: '#f1f5f9',
+  },
+  jokeText: {
+    fontSize: 17,
+    lineHeight: 26,
+    color: '#0f172a',
+  },
+  status: {
+    marginTop: 8,
+    fontSize: 15,
+    color: '#5b6b7c',
+  },
+  statusError: {
+    color: '#b91c1c',
+  },
+  button: {
+    marginTop: 8,
+    backgroundColor: '#0f766e',
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    alignItems: 'center',
+  },
+  buttonPressed: {
+    backgroundColor: '#0d9488',
+  },
+  buttonDisabled: {
+    opacity: 0.55,
+  },
+  buttonLabel: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
 });
