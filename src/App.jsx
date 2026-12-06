@@ -1,11 +1,34 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import JokeCard from "./JokeCard";
+import { Sun, Moon } from "lucide-react";
+const THEME_KEY = "daily-joke-theme";
+
+function getSystemTheme() {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function getInitialTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === "light" || saved === "dark") return saved;
+  return getSystemTheme();
+}
 
 function App() {
   const [jokes, setJokes] = useState([]);
   const [status, setStatus] = useState("loading");
   const [errMsg, setErrMsg] = useState("");
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  function toggleTheme() {
+    setTheme((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, next);
+      return next;
+    })
+  }
 
   const fetchJoke = async (url, controller = new AbortController()) => {
     try {
@@ -52,20 +75,34 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   return (
-    <main className="app">
-      <header className="app-header">
-        <p className="eyebrow">Daily Joke</p>
+    <main className='app'>
+      <header className='app-header'>
+        <button
+          type='button'
+          onClick={toggleTheme}
+          className='theme-toggle'
+          aria-label={theme === "dark" ? "Set Light Theme" : "Set Dark Theme"}
+        >
+          {theme === "dark" ? (
+            <Sun size={20} aria-hidden='true' />
+          ) : (
+            <Moon size={20} aria-hidden='true' />
+          )}
+        </button>
+        <p className='eyebrow'>Daily Joke</p>
         <h1>Today&apos;s jokes</h1>
       </header>
 
       <JokeCard jokes={jokes} status={status} errMsg={errMsg} />
       <button
-        className="add-joke"
+        className='add-joke'
         disabled={status === "loading"}
-        onClick={() =>
-          fetchJoke("https://api.api-ninjas.com/v1/jokes")
-        }
+        onClick={() => fetchJoke("https://api.api-ninjas.com/v1/jokes")}
       >
         {status === "loading" ? "Fetching…" : "Fetch another joke"}
       </button>
